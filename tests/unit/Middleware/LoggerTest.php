@@ -1,4 +1,5 @@
 <?php
+
 namespace Cpsit\RequestLogger\Tests\Unit;
 
 /***************************************************************
@@ -20,10 +21,10 @@ namespace Cpsit\RequestLogger\Tests\Unit;
 
 use Cpsit\RequestLogger\Data\DataProviderInterface;
 use Cpsit\RequestLogger\Enum\LogLevel;
-use Psr\Http\Message\ServerRequestInterface;
-use PHPUnit\Framework\TestCase;
 use Cpsit\RequestLogger\Middleware\LoggerMiddleware;
 use Cpsit\RequestLogger\RequestMatcherInterface;
+use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\LoggerInterface;
 
@@ -38,8 +39,8 @@ class LoggerTest extends TestCase
     public function setUp(): void
     {
 
-        $this->request = $this->getMockForAbstractClass(ServerRequestInterface::class);
-        $this->handler = $this->getMockForAbstractClass(RequestHandlerInterface::class);
+        $this->request = $this->createMock(ServerRequestInterface::class);
+        $this->handler = $this->createMock(RequestHandlerInterface::class);
         $this->matcher = $this->getMockBuilder(RequestMatcherInterface::class)
             ->getMock();
         $this->dataProvider = $this->getMockBuilder(DataProviderInterface::class)
@@ -54,24 +55,24 @@ class LoggerTest extends TestCase
 
     public function testLoggerDoesntWriteLogForNonMatchingRequest(): void
     {
-        $this->matcher->expects($this->once())->method('matches')
+        $this->matcher->expects(self::once())->method('matches')
             ->with($this->request)
             ->willReturn(false);
 
-        $this->logger->expects($this->never())->method('log');
-        $this->dataProvider->expects($this->never())->method('get');
+        $this->logger->expects(self::never())->method('log');
+        $this->dataProvider->expects(self::never())->method('get');
         $this->subject->process($this->request, $this->handler);
     }
 
     public function testLoggerWritesLogForMatchingRequest(): void
     {
-        $this->matcher->expects($this->once())->method('matches')
+        $this->matcher->expects(self::once())->method('matches')
             ->with($this->request)
             ->willReturn(true);
 
-        $this->logger->expects($this->once())->method('log');
-        $this->dataProvider->expects($this->once())->method('get');
-        $this->matcher->expects($this->once())->method('getLevel')
+        $this->logger->expects(self::once())->method('log');
+        $this->dataProvider->expects(self::once())->method('get');
+        $this->matcher->expects(self::once())->method('getLevel')
             ->willReturn(LogLevel::INFO);
         $this->subject->process($this->request, $this->handler);
     }

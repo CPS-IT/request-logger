@@ -1,3 +1,6 @@
+2025-09-21         [RELEASE] Release of request-logger 0.2.0 (Vladimir Falcón Piva)
+2025-09-21 dfec797 Add documentation - Refactor code for improved readability and consistency (Vladimir Falcón Piva)
+
 2024-04-11         [RELEASE] Release of request-logger 0.1.0 (Dirk Wenzel)
 2024-04-10 c67f371 unit test adapted (Dirk Wenzel)
 2024-04-09 4f02697 imports edited (Dirk Wenzel)

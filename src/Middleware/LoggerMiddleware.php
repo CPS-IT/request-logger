@@ -2,14 +2,13 @@
 
 namespace Cpsit\RequestLogger\Middleware;
 
+use Cpsit\RequestLogger\Data\DataProviderInterface;
+use Cpsit\RequestLogger\RequestMatcherInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\LoggerInterface;
-use Cpsit\RequestLogger\Data\DataProviderInterface;
-use Cpsit\RequestLogger\Enum\LogLevel;
-use Cpsit\RequestLogger\RequestMatcherInterface;
 
 /***************************************************************
  *  Copyright notice
@@ -29,18 +28,15 @@ use Cpsit\RequestLogger\RequestMatcherInterface;
  ***************************************************************/
 readonly class LoggerMiddleware implements MiddlewareInterface
 {
-
     public function __construct(
-        private LoggerInterface $logger, 
+        private LoggerInterface $logger,
         private RequestMatcherInterface $requestMatcher,
         private DataProviderInterface $dataProvider
-    )
-    {
-    }
+    ) {}
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        if($this->requestMatcher->matches($request)) {
+        if ($this->requestMatcher->matches($request)) {
 
             $this->logger->log(
                 $this->requestMatcher->getLevel()->value,

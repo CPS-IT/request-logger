@@ -2,8 +2,8 @@
 
 namespace Cpsit\RequestLogger;
 
-use Psr\Http\Message\ServerRequestInterface;
 use Cpsit\RequestLogger\Enum\LogLevel;
+use Psr\Http\Message\ServerRequestInterface;
 
 /***************************************************************
  *  Copyright notice
@@ -30,7 +30,7 @@ interface RequestMatcherInterface
      */
     public function matches(ServerRequestInterface $request): bool;
 
-    public function getLevel():LogLevel;
+    public function getLevel(): LogLevel;
 
     /**
      * Returns a description of this instance. E.g. its matching rules.
