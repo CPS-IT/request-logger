@@ -1,4 +1,5 @@
 <?php
+
 /***************************************************************
  *  Copyright notice
  *
@@ -17,6 +18,7 @@
  ***************************************************************/
 
 namespace Cpsit\RequestLogger\Enum;
+
 use Psr\Log\LogLevel as PsrLevel;
 
 enum LogLevel: string

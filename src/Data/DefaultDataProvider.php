@@ -3,7 +3,6 @@
 namespace Cpsit\RequestLogger\Data;
 
 use Psr\Http\Message\ServerRequestInterface;
-use Cpsit\RequestLogger\Data\DataProviderInterface;
 
 /***************************************************************
  *  Copyright notice
@@ -23,7 +22,6 @@ use Cpsit\RequestLogger\Data\DataProviderInterface;
  ***************************************************************/
 class DefaultDataProvider implements DataProviderInterface
 {
-
     public function get(ServerRequestInterface $request): array
     {
         return [
